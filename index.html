@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b63ce">
+  <title>TARMOQ BILIMLARI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+  <header class="header">
+    <div class="container nav-wrap">
+      <button class="brand" id="brandBtn" aria-label="Bosh sahifa">
+        <span class="brand-mark"><span></span><span></span><span></span></span>
+        <span>TARMOQ <b>BILIMLARI</b></span>
+      </button>
+      <nav class="nav-links" id="navLinks">
+        <button class="nav-link active" data-page="home">Bosh sahifa</button>
+        <button class="nav-link" data-page="course">Kurs modullari</button>
+        <button class="nav-link hidden" data-page="dashboard" id="dashboardNav">Shaxsiy kabinet</button>
+      </nav>
+      <div class="auth-actions" id="authActions">
+        <button class="btn btn-ghost" id="loginBtn">Kirish</button>
+        <button class="btn btn-primary" id="registerBtn">Ro‘yxatdan o‘tish</button>
+      </div>
+      <button class="menu-btn" id="menuBtn" aria-label="Menyu">☰</button>
+    </div>
+  </header>
+
+  <main id="app"></main>
+
+  <div class="modal-backdrop hidden" id="authModal">
+    <div class="modal">
+      <button class="modal-close" id="closeModal" aria-label="Yopish">×</button>
+      <div class="modal-tabs">
+        <button class="modal-tab active" data-tab="login">Kirish</button>
+        <button class="modal-tab" data-tab="register">Ro‘yxatdan o‘tish</button>
+      </div>
+      <form id="loginForm" class="auth-form">
+        <h2>Xush kelibsiz</h2>
+        <p class="muted">Kursingizni davom ettiring</p>
+        <label>Elektron pochta<input type="email" id="loginEmail" required placeholder="name@example.uz"></label>
+        <label>Parol<input type="password" id="loginPassword" required minlength="6" placeholder="••••••••"></label>
+        <button class="btn btn-primary btn-full" type="submit">Tizimga kirish</button>
+      </form>
+      <form id="registerForm" class="auth-form hidden">
+        <h2>Hisob yarating</h2>
+        <p class="muted">Bepul o‘qishni boshlang</p>
+        <div class="form-grid">
+          <label>Ism<input type="text" id="firstName" required placeholder="Aziza"></label>
+          <label>Familiya<input type="text" id="lastName" required placeholder="Karimova"></label>
+        </div>
+        <label>Elektron pochta<input type="email" id="registerEmail" required placeholder="name@example.uz"></label>
+        <label>Parol<input type="password" id="registerPassword" required minlength="6" placeholder="Kamida 6 belgi"></label>
+        <button class="btn btn-primary btn-full" type="submit">Ro‘yxatdan o‘tish</button>
+      </form>
+      <div class="form-message" id="formMessage"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>
