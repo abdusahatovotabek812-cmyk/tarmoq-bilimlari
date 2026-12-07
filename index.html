@@ -21,6 +21,7 @@
       <nav class="nav-links" id="navLinks">
         <button class="nav-link active" data-page="home">Bosh sahifa</button>
         <button class="nav-link" data-page="course">Kurs modullari</button>
+        <button class="nav-link" data-page="smart">SMART-markaz</button>
         <button class="nav-link hidden" data-page="dashboard" id="dashboardNav">Shaxsiy kabinet</button>
       </nav>
       <div class="auth-actions" id="authActions">
@@ -60,6 +61,14 @@
       </form>
       <div class="form-message" id="formMessage"></div>
     </div>
+  </div>
+
+  <button class="ai-fab" id="aiFab" aria-label="AI-asistentni ochish">✦<span>AI</span></button>
+  <div class="chat-panel hidden" id="chatPanel" aria-label="AI tarmoq asistenti">
+    <div class="chat-head"><div><strong>AI tarmoq asistent</strong><small>O‘quv yordamchisi</small></div><button id="chatClose" aria-label="Yopish">×</button></div>
+    <div class="chat-messages" id="chatMessages"><div class="chat-bubble bot">Salom! Men IP, LAN/WAN, router va xavfsizlik mavzularida yordam beraman. Savolingizni yozing.</div></div>
+    <div class="chat-suggestions"><button>IP nima?</button><button>Router va switch farqi?</button><button>Tarmoq xavfsizligi?</button></div>
+    <form class="chat-form" id="chatForm"><input id="chatInput" autocomplete="off" placeholder="Savolingizni yozing..."><button type="submit">➤</button></form>
   </div>
 
   <div class="toast" id="toast"></div>
